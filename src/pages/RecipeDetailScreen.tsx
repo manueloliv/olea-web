@@ -101,7 +101,7 @@ export function RecipeDetailScreen() {
         ? { shareToken: recipe.shareToken }
         : await recipesApi.createShareLink(recipe.id);
       setRecipe((current) => (current ? { ...current, shareToken } : current));
-      const url = `${window.location.origin}/compartida/${shareToken}`;
+      const url = `${window.location.origin}${import.meta.env.BASE_URL}compartida/${shareToken}`;
       void navigator.clipboard?.writeText(url);
       notify({ title: t.copied, message: t.shareBody, link: url, copyLabel: t.copy });
     } catch (err) {

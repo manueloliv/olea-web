@@ -49,7 +49,7 @@ export function App() {
 
   useEffect(() => {
     if ('serviceWorker' in navigator) {
-      void navigator.serviceWorker.register('/olea-offline.js').catch(() => undefined);
+      void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}olea-offline.js`).catch(() => undefined);
     }
   }, []);
 
