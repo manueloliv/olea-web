@@ -1,0 +1,10 @@
+{
+  "description": "Explora recetas de comida con ideas prácticas para cocinar en casa y encontrar inspiración para cada ocasión.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

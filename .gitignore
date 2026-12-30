@@ -1,0 +1,54 @@
+# ── Secretos y variables de entorno ─────────────────────────
+.env
+.env.*
+*.env
+# .env.example queda ignorado porque hoy contiene credenciales reales.
+# Cuando lo reemplaces por valores de ejemplo, quita el "#" de la línea siguiente:
+# !.env.example
+
+# Llaves, certificados y credenciales
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+.npmrc
+secrets/
+
+# ── Dependencias y compilación ──────────────────────────────
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+
+# ── Pruebas y reportes ──────────────────────────────────────
+coverage/
+.nyc_output/
+
+# ── Logs y temporales ───────────────────────────────────────
+logs/
+*.log
+*.pid
+tmp/
+temp/
+
+# ── Copias, respaldos y comprimidos ─────────────────────────
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.bak
+*.backup
+*.dump
+*.sql.gz
+
+# ── Editores y sistema operativo ────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini

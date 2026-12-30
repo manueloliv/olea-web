@@ -1,0 +1,110 @@
+@font-face {
+  font-family: 'Lora';
+  src: url('./assets/fonts/Lora-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lora';
+  src: url('./assets/fonts/Lora-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lora';
+  src: url('./assets/fonts/Lora-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lora';
+  src: url('./assets/fonts/Lora-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('./assets/fonts/Poppins-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('./assets/fonts/Poppins-Bold.ttf') format('truetype');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('./assets/fonts/Poppins-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('./assets/fonts/Poppins-BoldItalic.ttf') format('truetype');
+  font-weight: 600 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --olea-cream: #faf6ee;
+    --olea-paper: #fffdf8;
+    --olea-ink: #343d2b;
+    --olea-muted: #5f6251;
+    --olea-olive: #485538;
+    --olea-on-olive: #fffaf0;
+    --olea-clay: #a34834;
+    --olea-on-clay: #fffaf3;
+    --olea-clay-hover: #8a3a2a;
+    --olea-accent: #923c2c;
+    --olea-sage: #e4ead9;
+    --olea-rose: #f4e0d8;
+    --olea-beige: #f3e9d7;
+    --olea-line: #aaa390;
+    --olea-soft-line: #dfd5c6;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --olea-cream: #22251c;
+    --olea-paper: #2d3025;
+    --olea-ink: #f1eddd;
+    --olea-muted: #d2ccb7;
+    --olea-olive: #566744;
+    --olea-on-olive: #fffbef;
+    --olea-clay: #a94e39;
+    --olea-on-clay: #fffaf3;
+    --olea-clay-hover: #923f2f;
+    --olea-accent: #ffb49e;
+    --olea-sage: #374431;
+    --olea-rose: #503731;
+    --olea-beige: #40392b;
+    --olea-line: #8b8874;
+    --olea-soft-line: #545344;
+  }
+  :where(a, button, select, input, textarea):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

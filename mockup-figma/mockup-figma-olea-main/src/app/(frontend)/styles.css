@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'Poppins', sans-serif;
+  --font-display: 'Lora', Georgia, serif;
+  --color-cream: var(--olea-cream);
+  --color-paper: var(--olea-paper);
+  --color-ink: var(--olea-ink);
+  --color-muted: var(--olea-muted);
+  --color-olive: var(--olea-olive);
+  --color-on-olive: var(--olea-on-olive);
+  --color-clay: var(--olea-clay);
+  --color-on-clay: var(--olea-on-clay);
+  --color-clay-hover: var(--olea-clay-hover);
+  --color-accent: var(--olea-accent);
+  --color-sage: var(--olea-sage);
+  --color-rose: var(--olea-rose);
+  --color-beige: var(--olea-beige);
+  --color-line: var(--olea-line);
+  --color-soft-line: var(--olea-soft-line);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --olea-cream: #faf6ee;
+    --olea-paper: #fffdf8;
+    --olea-ink: #343d2b;
+    --olea-muted: #5f6251;
+    --olea-olive: #485538;
+    --olea-on-olive: #fffaf0;
+    --olea-clay: #a34834;
+    --olea-on-clay: #fffaf3;
+    --olea-clay-hover: #8a3a2a;
+    --olea-accent: #923c2c;
+    --olea-sage: #e4ead9;
+    --olea-rose: #f4e0d8;
+    --olea-beige: #f3e9d7;
+    --olea-line: #aaa390;
+    --olea-soft-line: #dfd5c6;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --olea-cream: #22251c;
+    --olea-paper: #2d3025;
+    --olea-ink: #f1eddd;
+    --olea-muted: #d2ccb7;
+    --olea-olive: #566744;
+    --olea-on-olive: #fffbef;
+    --olea-clay: #a94e39;
+    --olea-on-clay: #fffaf3;
+    --olea-clay-hover: #923f2f;
+    --olea-accent: #ffb49e;
+    --olea-sage: #374431;
+    --olea-rose: #503731;
+    --olea-beige: #40392b;
+    --olea-line: #8b8874;
+    --olea-soft-line: #545344;
+  }
+  :where(a, button, select, input, textarea):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+  @media print {
+    body, [data-print] { background: white !important; color: black !important; }
+    [data-print] * { color: black !important; }
+  }
+}
+
+.figma-custom-code-fragment {
+  display: contents;
+}
+
+.figma-bypass-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2147483647;
+  transform: translateY(-150%);
+  border-radius: 6px;
+  background: #111827;
+  color: #fff;
+  padding: 8px 12px;
+  font: 600 14px/1.2 system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.figma-bypass-link:focus {
+  transform: translateY(0);
+}
