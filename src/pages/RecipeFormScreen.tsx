@@ -406,27 +406,7 @@ export function RecipeFormScreen() {
       </section>
 
       <section className={`${panel} grid gap-4 p-5 sm:p-6`}>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-2xl font-semibold">{t.ingredients}</h2>
-          <PrimaryButton
-            variant="outline"
-            icon="add"
-            onClick={() =>
-              setIngredients((current) => [
-                ...current,
-                {
-                  key: key(),
-                  quantity: 1,
-                  measureId: catalog.measures[0]?.id ?? '',
-                  allergenIds: [],
-                  freeTextName: '',
-                },
-              ])
-            }
-          >
-            {t.add}
-          </PrimaryButton>
-        </div>
+        <h2 className="font-display text-2xl font-semibold">{t.ingredients}</h2>
         <div className="grid gap-4">
           {ingredients.map((row, index) => (
             <div key={row.key} className="grid gap-3 rounded-2xl border border-soft-line bg-cream p-4">
@@ -548,23 +528,19 @@ export function RecipeFormScreen() {
             </div>
           ))}
         </div>
-      </section>
-
-      <section className={`${panel} grid gap-4 p-5 sm:p-6`}>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-2xl font-semibold">{t.steps}</h2>
+        <div className="flex justify-center">
           <PrimaryButton
             variant="outline"
             icon="add"
             onClick={() =>
-              setSteps((current) => [
+              setIngredients((current) => [
                 ...current,
                 {
                   key: key(),
-                  content: '',
-                  minutes: 0,
-                  seconds: 0,
-                  referencedIngredientIndexes: [],
+                  quantity: 1,
+                  measureId: catalog.measures[0]?.id ?? '',
+                  allergenIds: [],
+                  freeTextName: '',
                 },
               ])
             }
@@ -572,6 +548,10 @@ export function RecipeFormScreen() {
             {t.add}
           </PrimaryButton>
         </div>
+      </section>
+
+      <section className={`${panel} grid gap-4 p-5 sm:p-6`}>
+        <h2 className="font-display text-2xl font-semibold">{t.steps}</h2>
         <div className="grid gap-4">
           {steps.map((row, index) => (
             <div key={row.key} className="grid gap-3 rounded-2xl border border-soft-line bg-cream p-4">
@@ -674,6 +654,26 @@ export function RecipeFormScreen() {
               )}
             </div>
           ))}
+        </div>
+        <div className="flex justify-center">
+          <PrimaryButton
+            variant="outline"
+            icon="add"
+            onClick={() =>
+              setSteps((current) => [
+                ...current,
+                {
+                  key: key(),
+                  content: '',
+                  minutes: 0,
+                  seconds: 0,
+                  referencedIngredientIndexes: [],
+                },
+              ])
+            }
+          >
+            {t.add}
+          </PrimaryButton>
         </div>
       </section>
 

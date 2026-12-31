@@ -81,7 +81,7 @@ export function HomeScreen() {
             </button>
           </div>
           <article className={`${panel} grid overflow-hidden md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)]`}>
-            <PhotoCarousel photos={featured.photos} t={t} className="aspect-[1.6] h-full md:aspect-auto" priority />
+            <PhotoCarousel photos={featured.photos} t={t} className="aspect-[1.6] md:aspect-[4/3]" priority />
             <div className="flex flex-col justify-center gap-4 p-6 sm:p-8">
               {featured.category?.name && (
                 <span className="inline-flex w-fit rounded-full bg-sage px-3 py-1 text-xs font-semibold">

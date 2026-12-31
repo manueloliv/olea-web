@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Text } from '@/i18n/copy';
 import { formatTimer, timerMinutes, timerSecondsPart } from '@/utils/format';
+import { playAlarm, stopAlarm, unlockAudio } from '@/utils/sound';
 import { Icon } from './Icon';
 import { panel, primary, secondary } from './styles';
 
@@ -21,6 +22,8 @@ export function Timer({
     done.current = onDone;
   }, [onDone]);
 
+  useEffect(() => () => stopAlarm(), []);
+
   useEffect(() => {
     if (!deadline) return;
     const tick = () => {
@@ -28,6 +31,7 @@ export function Timer({
       setLeft(remain);
       if (!remain) {
         setDeadline(null);
+        playAlarm();
         done.current();
       }
     };
@@ -90,8 +94,11 @@ export function Timer({
           type="button"
           disabled={!duration}
           onClick={() => {
-            if (deadline) setDeadline(null);
-            else {
+            if (deadline) {
+              stopAlarm();
+              setDeadline(null);
+            } else {
+              unlockAudio();
               setLeft(left || duration);
               setDeadline(Date.now() + (left || duration) * 1000);
             }
@@ -104,6 +111,7 @@ export function Timer({
         <button
           type="button"
           onClick={() => {
+            stopAlarm();
             setDeadline(null);
             setLeft(duration);
           }}
