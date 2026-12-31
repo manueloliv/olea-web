@@ -14,6 +14,7 @@ import {
   panel,
   useNotice,
 } from '@/components';
+import { useSpeechRecognition } from '@/hooks/useSpeechRecognition';
 import { copy } from '@/i18n/copy';
 import { useCatalogStore } from '@/store/catalog';
 import { getDifficulty, getFeatured, setDifficulty as saveDifficulty, setFeatured } from '@/store/extras';
@@ -55,7 +56,8 @@ export function RecipeFormScreen() {
   const { recipeId } = useParams();
   const editing = Boolean(recipeId);
   const navigate = useNavigate();
-  const t = copy[useThemeStore((state) => state.lang)];
+  const lang = useThemeStore((state) => state.lang);
+  const t = copy[lang];
   const { notify } = useNotice();
   const catalog = useCatalogStore();
 
@@ -78,7 +80,9 @@ export function RecipeFormScreen() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(editing);
   const [busy, setBusy] = useState(false);
+  const [listeningRowKey, setListeningRowKey] = useState<string | null>(null);
   const stepRefs = useRef<Record<string, HTMLTextAreaElement | null>>({});
+  const listeningRowRef = useRef<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -210,6 +214,49 @@ export function RecipeFormScreen() {
       element.focus();
       element.setSelectionRange(selectionStart, selectionEnd);
     });
+  };
+
+  const appendTranscript = (rowKey: string, transcript: string) => {
+    const element = stepRefs.current[rowKey];
+    const active = element !== null && document.activeElement === element;
+    setSteps((current) =>
+      current.map((row) => {
+        if (row.key !== rowKey) return row;
+        const start = active && element ? Math.min(element.selectionStart, row.content.length) : row.content.length;
+        const end = active && element ? Math.min(element.selectionEnd, row.content.length) : row.content.length;
+        const prefix = start > 0 && !/\s$/.test(row.content.slice(0, start)) ? ' ' : '';
+        const insertion = `${prefix}${transcript}`;
+        const content = `${row.content.slice(0, start)}${insertion}${row.content.slice(end)}`.slice(0, 4000);
+        requestAnimationFrame(() => {
+          element?.focus();
+          const caret = Math.min(start + insertion.length, content.length);
+          element?.setSelectionRange(caret, caret);
+        });
+        return { ...row, content };
+      }),
+    );
+  };
+
+  const speech = useSpeechRecognition({
+    lang: lang === 'pt' ? 'pt-BR' : 'es-ES',
+    onText: (text) => {
+      if (listeningRowRef.current) appendTranscript(listeningRowRef.current, text);
+    },
+    onError: () => notify({ title: t.dictate, message: t.dictateError }),
+  });
+
+  const toggleDictation = (rowKey: string) => {
+    if (speech.listening && listeningRowKey === rowKey) {
+      listeningRowRef.current = null;
+      setListeningRowKey(null);
+      speech.stop();
+      return;
+    }
+    if (speech.listening) speech.stop();
+    listeningRowRef.current = rowKey;
+    setListeningRowKey(rowKey);
+    stepRefs.current[rowKey]?.focus();
+    speech.start();
   };
 
   const submit = async (event: FormEvent) => {
@@ -593,6 +640,24 @@ export function RecipeFormScreen() {
                 <button type="button" onClick={() => formatSelection(row.key, '~~')} className="rounded-lg border border-line bg-paper px-2.5 py-1 text-xs font-semibold">
                   <Icon name="format_strikethrough" size={16} className="inline" /> {t.strikethrough}
                 </button>
+                <button
+                  type="button"
+                  onClick={() => toggleDictation(row.key)}
+                  disabled={!speech.supported}
+                  aria-pressed={speech.listening && listeningRowKey === row.key}
+                  title={speech.supported ? t.dictate : t.dictateUnsupported}
+                  className="rounded-lg border border-line bg-paper px-2.5 py-1 text-xs font-semibold aria-pressed:border-olive aria-pressed:bg-olive aria-pressed:text-on-olive disabled:opacity-55"
+                >
+                  <Icon
+                    name={speech.listening && listeningRowKey === row.key ? 'mic_off' : 'mic'}
+                    size={16}
+                    className="inline"
+                  />{' '}
+                  {speech.listening && listeningRowKey === row.key ? t.dictating : t.dictate}
+                </button>
+                {!speech.supported && (
+                  <span className="self-center text-xs text-muted">{t.dictateUnsupported}</span>
+                )}
               </div>
               <TextareaField
                 rows={4}

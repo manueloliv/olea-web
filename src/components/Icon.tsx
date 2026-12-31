@@ -17,7 +17,7 @@ export function Icon({
       focusable="false"
       width={size}
       height={size}
-      viewBox={glyph === 'favorite_filled' ? '0 0 24 24' : '0 -960 960 960'}
+      viewBox={glyph === 'favorite_filled' || glyph === 'mic' || glyph === 'mic_off' ? '0 0 24 24' : '0 -960 960 960'}
       fill="currentColor"
       className={`shrink-0 ${className}`}
       {...props}
