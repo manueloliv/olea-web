@@ -18,6 +18,7 @@ import {
   panel,
   useNotice,
 } from '@/components';
+import { ShareDialog } from '@/components/ShareDialog';
 import { copy } from '@/i18n/copy';
 import { useAuthStore } from '@/store/auth';
 import { useCatalogStore } from '@/store/catalog';
@@ -37,6 +38,7 @@ export function RecipeDetailScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [equivalences, setEquivalences] = useState<Record<number, string> | null>(null);
+  const [shareUrl, setShareUrl] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -101,9 +103,7 @@ export function RecipeDetailScreen() {
         ? { shareToken: recipe.shareToken }
         : await recipesApi.createShareLink(recipe.id);
       setRecipe((current) => (current ? { ...current, shareToken } : current));
-      const url = `${window.location.origin}${import.meta.env.BASE_URL}compartida/${shareToken}`;
-      void navigator.clipboard?.writeText(url);
-      notify({ title: t.copied, message: t.shareBody, link: url, copyLabel: t.copy });
+      setShareUrl(`${window.location.origin}${import.meta.env.BASE_URL}compartida/${shareToken}`);
     } catch (err) {
       notify({ title: t.error, message: getApiMessage(err) });
     }
@@ -182,6 +182,24 @@ export function RecipeDetailScreen() {
 
   return (
     <article className="mx-auto grid max-w-4xl gap-6">
+      {shareUrl && (
+        <ShareDialog
+          title={t.share}
+          message={t.shareBody}
+          url={shareUrl}
+          recipeName={recipe.name}
+          shareText={t.shareText}
+          labels={{
+            close: t.close,
+            copy: t.copy,
+            copied: t.shareCopied,
+            whatsapp: t.shareWhatsapp,
+            gmail: t.shareGmail,
+            other: t.shareOther,
+          }}
+          onClose={() => setShareUrl(null)}
+        />
+      )}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <BackButton text={t.back} onClick={() => navigate('/')} />
         <div className="flex flex-wrap items-center gap-2">
